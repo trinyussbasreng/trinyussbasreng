@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trinyuss Basreng 🔥</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Animasi */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background-image: url('img/poto1.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 61, 0, 0.85), rgba(255, 145, 0, 0.85));
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -50%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-container {
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta {
+      display: inline-block;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+      z-index: -1;
+    }
+
+    .cta:hover::before {
+      transform: translateX(100%);
+    }
+
+    /* ===== SECTION ===== */
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      text-align: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3rem;
+      margin-bottom: 50px;
+      color: #ff9100;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff3d00, #ff9100);
+      border-radius: 2px;
+    }
+
+    /* ===== KEUNGGULAN ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #ff3d00, #ff9100);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #ff9100;
+      filter: drop-shadow(0 5px 5px rgba(255, 145, 0, 0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    /* ===== MENU ===== */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .menu-img img {
+      transform: scale(1.1);
+    }
+
+    .menu-content {
+      padding: 25px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff3d00;
+      padding: 5px 15px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .price {
+      margin-top: 15px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #ff9100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .order-btn {
+      background: #ff3d00;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .order-btn:hover {
+      background: #ff5722;
+      transform: scale(1.05);
+    }
+
+    /* ===== TESTIMONI ===== */
+    .testimoni {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testi-card {
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      padding: 30px;
+      border-radius: 20px;
+      font-size: 1rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .testi-card::before {
+      content: """;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 4rem;
+      color: rgba(255, 145, 0, 0.2);
+      font-family: 'Bebas Neue', cursive;
+    }
+
+    .testi-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .testi-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+      border: 2px solid #ff9100;
+    }
+
+    /* ===== CARA PESAN ===== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .step {
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .step:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background: #ff3d00;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-icon {
+      font-size: 3rem;
+      margin: 20px 0;
+      color: #ff9100;
+      filter: drop-shadow(0 5px 5px rgba(255, 145, 0, 0.3));
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 30px;
+      font-size: 1rem;
+      color: #aaa;
+      border-top: 1px solid #333;
+    }
+
+    .social-links {
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: #222;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      margin: 0 10px;
+      color: #ff9100;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: #ff3d00;
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .container {
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        padding: 80px 0;
+      }
+      
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      h2 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        background-attachment: scroll;
+        padding: 70px 0;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .cta {
+        padding: 14px 30px;
+        font-size: 1rem;
+      }
+      
+      h2 {
+        font-size: 2.5rem;
+      }
+      
+      section {
+        padding: 60px 0;
+      }
+      
+      .features, .menu, .testimoni, .steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .menu-card {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding: 60px 0;
+      }
+      
+      .logo {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+      
+      .cta {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+      }
+      
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+      }
+      
+      section {
+        padding: 50px 0;
+      }
+      
+      .feature-card, .menu-card, .testi-card, .step {
+        padding: 20px;
+      }
+      
+      .feature-icon, .step-icon {
+        font-size: 2.5rem;
+      }
+      
+      .menu-img {
+        height: 180px;
+      }
+      
+      .menu-content h3 {
+        font-size: 1.3rem;
+      }
+      
+      .price {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .container {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="logo-container">
+        <img src="img/logo.png" alt="Logo Basreng Trinyuss" class="logo">
+      </div>
+      <h1>TRINYUSS BASRENG 🔥</h1>
+      <p>Basreng renyah pedas yang bikin sekali coba langsung nagih</p>
+      <a href="https://wa.me/6283115378674?text=Halo%20saya%20ingin%20memesan%20Basreng%20Trinyuss" class="cta">Pesan Sekarang</a>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section>
+    <div class="container">
+      <h2>Kenapa Harus Trinyuss Basreng?</h2>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-cookie-bite"></i>
+          </div>
+          <h3>Renyah Maksimal</h3>
+          <p>Tekstur renyah yang nggak alot, bikin ketagihan!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-pepper-hot"></i>
+          </div>
+          <h3>Bumbu Racikan Khas</h3>
+          <p>Rahasia bumbu Trinyuss yang bikin lidah bergoyang</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-fire-alt"></i>
+          </div>
+          <h3>Level Pedas</h3>
+          <p>Bisa pilih level pedas sesuai selera</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-tag"></i>
+          </div>
+          <h3>Harga Terjangkau</h3>
+          <p>Kualitas premium dengan harga ramah kantong</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section>
+    <div class="container">
+      <h2>Menu</h2>
+      <div class="menu">
+        <div class="menu-card">
+          <span class="badge">Best Seller</span>
+          <div class="menu-img">
+            <img src="img/poto2.jpg" alt="Basreng Original">
+          </div>
+          <div class="menu-content">
+            <h3>Basreng Terlaris</h3>
+            <p>Gurih renyah tanpa pedas, cocok untuk semua kalangan</p>
+            <div class="price">
+              <span>Rp5.000</span>
+              <a href="https://wa.me/6283115378674?text=Halo%20saya%20ingin%20memesan%20Basreng%20Original" class="order-btn">Pesan</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="img/poto3.jpg" alt="Basreng Pedas">
+          </div>
+          <div class="menu-content">
+            <h3>Basreng Medium</h3>
+            <p>Ukuran 1/2 kg yang pas untuk makan sambil nonton</p>
+            <div class="price">
+              <span>Rp40.000</span>
+              <a href="https://wa.me/6283115378674?text=Halo%20saya%20ingin%20memesan%20Basreng%20Medium" class="order-btn">Pesan</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <span class="badge">Basreng Pedas</span>
+          <div class="menu-img">
+            <img src="img/poto4.png" alt="Basreng Iblis">
+          </div>
+          <div class="menu-content">
+            <h3>Basreng Large</h3>
+            <p>Khusus pecinta basreng dengan ukuran 1 kg, siapkan minum banyak!</p>
+            <div class="price">
+              <span>Rp80.000</span>
+              <a href="https://wa.me/6283115378674?text=Halo%20saya%20ingin%20memesan%20Basreng%20Large" class="order-btn">Pesan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section>
+    <div class="container">
+      <h2>Kata Mereka</h2>
+      <div class="testimoni">
+        <div class="testi-card">
+          <div class="testi-content">
+            <p>“Pedasnya gila, enaknya dapet. Fix repeat order! Basreng Trinyuss memang juara.”</p>
+            <div class="testi-author">
+              <img src="img/cus1.jpg" alt="Customer" class="testi-avatar">
+              <div>
+                <strong>Ervan</strong>
+                <div>Pelanggan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-content">
+            <p>“Teksturnya yang renyah memberikan sensasi nikmat yang tak terlupakan pada setiap gigitannya.”</p>
+            <div class="testi-author">
+              <img src="img/cus2.jpg" alt="Customer" class="testi-avatar">
+              <div>
+                <strong>Wulan</strong>
+                <div>Pelanggan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-content">
+            <p>“Sekali nyoba langsung ketagihan 🔥. Rasanya beda dari basreng lainnya.”</p>
+            <div class="testi-author">
+              <img src="img/cus3.jpg" alt="Customer" class="testi-avatar">
+              <div>
+                <strong>Adrian</strong>
+                <div>Pelanggan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section>
+    <div class="container">
+      <h2>Cara Pesan</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3>Chat WhatsApp</h3>
+          <p>Klik tombol Pesan Sekarang untuk terhubung dengan kami</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h3>Pilih Menu</h3>
+          <p>Pilih menu favorit Anda dan tentukan jumlahnya</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3>Kirim & Nikmati</h3>
+          <p>Kami akan proses pesanan Anda dan segera dikirim</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <a href="https://wa.me/6283115378674?text=Halo%20saya%20ingin%20memesan%20Basreng%20Trinyuss" class="cta">Chat WhatsApp Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Basreng TRINYUSS — Pedasnya Bikin Kangen</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
